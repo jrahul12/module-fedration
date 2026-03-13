@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MessageService } from './message.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,9 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'fedration';
+  constructor(private messageService: MessageService) { }
+
+  sendMessage() {
+    this.messageService.sendMessage('Hello from Host App');
+  }
 }
